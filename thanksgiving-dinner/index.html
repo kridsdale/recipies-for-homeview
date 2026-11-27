@@ -255,6 +255,9 @@
     }
 
     .t-clock-box {
+      appearance: none;
+      font: inherit;
+      text-align: left;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
@@ -262,12 +265,34 @@
       border-radius: var(--tk-radius-sm);
       background: var(--tk-bg-elevated);
       border: 1px solid var(--tk-border);
-      min-width: 132px;
+      min-width: 138px;
+      cursor: pointer;
+      transition: background-color var(--tk-transition), border-color var(--tk-transition), box-shadow var(--tk-transition), transform 120ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .t-clock-box:hover {
+      border-color: var(--tk-amber-border);
+      background: var(--tk-bg-subtle);
+    }
+
+    .t-clock-box:active {
+      transform: scale(0.98);
+    }
+
+    .t-clock-box:focus-visible {
+      outline: 2px solid var(--tk-amber);
+      outline-offset: 2px;
     }
 
     .t-clock-box.is-running {
       border-color: var(--tk-amber-border);
       background: var(--tk-amber-soft);
+    }
+
+    .t-clock-box.is-editing {
+      border-color: var(--tk-amber);
+      box-shadow: 0 0 0 3px var(--tk-amber-soft);
     }
 
     .t-clock-label {
@@ -277,6 +302,18 @@
       text-transform: uppercase;
       color: var(--tk-ink-muted);
       line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .t-clock-edit-hint {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--tk-amber);
+      opacity: 0.9;
     }
 
     .t-clock-value {
@@ -528,6 +565,159 @@
       width: 2px;
       background: var(--tk-bg-elevated);
       opacity: 0.85;
+    }
+
+    /* Live Clock Override Panel */
+    .clock-override-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--tk-radius-md);
+      background: var(--tk-bg-elevated);
+      border: 1.5px solid var(--tk-amber-border);
+      box-shadow: var(--tk-shadow-sm);
+      animation: alertSlideIn 180ms ease;
+    }
+
+    .clock-override-panel.is-open {
+      display: flex;
+    }
+
+    .override-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .override-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .override-label {
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--tk-ink-muted);
+      white-space: nowrap;
+    }
+
+    .sign-toggle {
+      display: inline-flex;
+      border-radius: var(--tk-radius-sm);
+      border: 1px solid var(--tk-border);
+      background: var(--tk-bg-subtle);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .sign-toggle button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--tk-ink-secondary);
+      font-family: var(--tk-font-mono);
+      font-size: 14px;
+      font-weight: 750;
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color var(--tk-transition), color var(--tk-transition);
+    }
+
+    .sign-toggle button[aria-pressed="true"] {
+      background: var(--tk-amber);
+      color: #FFFDF9;
+    }
+
+    :root[data-theme="dark"] .sign-toggle button[aria-pressed="true"] {
+      color: #1A140F;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .sign-toggle button[aria-pressed="true"] {
+        color: #1A140F;
+      }
+    }
+
+    .time-fields {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--tk-bg);
+      border: 1px solid var(--tk-border);
+      border-radius: var(--tk-radius-sm);
+      padding: 3px 8px;
+      min-height: 38px;
+    }
+
+    .time-fields:focus-within {
+      border-color: var(--tk-amber);
+      box-shadow: 0 0 0 3px var(--tk-amber-soft);
+    }
+
+    .time-fields input {
+      width: 44px;
+      border: none;
+      background: transparent;
+      color: var(--tk-ink);
+      font-family: var(--tk-font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 16px;
+      font-weight: 750;
+      text-align: center;
+      padding: 2px 0;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .time-fields input::-webkit-outer-spin-button,
+    .time-fields input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .time-fields-sep {
+      font-family: var(--tk-font-mono);
+      font-size: 16px;
+      font-weight: 750;
+      color: var(--tk-ink-muted);
+    }
+
+    .override-nudge-group,
+    .override-milestones {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-chip {
+      min-height: 34px;
+      padding: 0 10px;
+      font-size: 12.5px;
+      font-family: var(--tk-font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    .btn-chip-milestone {
+      font-family: var(--tk-font-sans);
+      font-weight: 600;
+    }
+
+    .btn-chip-milestone span {
+      font-family: var(--tk-font-mono);
+      color: var(--tk-amber-strong);
+      font-weight: 750;
     }
 
     /* Live Milestone Alert Banner */
@@ -1340,10 +1530,13 @@
       <!-- Primary Timer Row -->
       <div class="timer-primary-row">
         <div class="timer-readout-group">
-          <div id="tClockBox" class="t-clock-box" title="Synchronized timeline clock anchored to T-0 (90-min ribeye rest complete)">
-            <span class="t-clock-label">Timeline Clock</span>
+          <button type="button" id="tClockBox" class="t-clock-box" aria-expanded="false" aria-controls="clockOverridePanel" title="Tap to override the live countdown clock (T- / T+)">
+            <span class="t-clock-label">
+              <span>Timeline Clock</span>
+              <span class="t-clock-edit-hint">Edit</span>
+            </span>
             <span id="tClockValue" class="t-clock-value">T-90:00</span>
-          </div>
+          </button>
 
           <div class="milestone-status">
             <div class="milestone-eyebrow">
@@ -1375,6 +1568,49 @@
           <button type="button" id="mobileControlsToggle" class="btn mobile-controls-toggle" aria-expanded="false" aria-controls="utilityStrip">
             Tools
           </button>
+        </div>
+      </div>
+
+      <!-- Live Clock Override Panel -->
+      <div id="clockOverridePanel" class="clock-override-panel" aria-label="Override live countdown clock">
+        <div class="override-row">
+          <form id="clockOverrideForm" class="override-form">
+            <span class="override-label">Set Live Clock</span>
+
+            <div class="sign-toggle" role="group" aria-label="Before or after T-0">
+              <button type="button" id="overrideSignMinus" aria-pressed="true" title="Before T-0 (countdown to sear)">T-</button>
+              <button type="button" id="overrideSignPlus" aria-pressed="false" title="After T-0 (searing, pull &amp; rest)">T+</button>
+            </div>
+
+            <div class="time-fields" aria-label="Minutes and seconds">
+              <input id="overrideMinInput" type="number" min="0" max="180" step="1" value="90" inputmode="numeric" aria-label="Minutes" />
+              <span class="time-fields-sep" aria-hidden="true">:</span>
+              <input id="overrideSecInput" type="number" min="0" max="59" step="1" value="00" inputmode="numeric" aria-label="Seconds" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-compact">Apply</button>
+            <button type="button" id="overrideCloseBtn" class="btn btn-compact" aria-label="Close clock override">Done</button>
+          </form>
+
+          <div class="override-nudge-group" role="group" aria-label="Nudge live timeline">
+            <span class="override-label">Nudge</span>
+            <button type="button" class="btn btn-chip" data-nudge-sec="-300" title="Rewind timeline 5 minutes (adds 5 min before T-0)">&laquo; 5m</button>
+            <button type="button" class="btn btn-chip" data-nudge-sec="-60" title="Rewind timeline 1 minute (adds 1 min before T-0)">&lsaquo; 1m</button>
+            <button type="button" class="btn btn-chip" data-nudge-sec="60" title="Advance timeline 1 minute (1 min closer to serving)">1m &rsaquo;</button>
+            <button type="button" class="btn btn-chip" data-nudge-sec="300" title="Advance timeline 5 minutes (5 min closer to serving)">5m &raquo;</button>
+          </div>
+        </div>
+
+        <div class="override-milestones" role="group" aria-label="Jump live clock to milestone">
+          <span class="override-label">Jump To</span>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="-3600"><span>T-60</span> Prep</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="-2700"><span>T-45</span> Preheat</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="-2280"><span>T-38</span> Pan 1</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="-1080"><span>T-18</span> Pan 2</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="-300"><span>T-5</span> Beans</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="0"><span>T-0</span> Sear</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="420"><span>T+7</span> Pull</button>
+          <button type="button" class="btn btn-chip btn-chip-milestone" data-jump-t="480"><span>T+8</span> Rest</button>
         </div>
       </div>
 
@@ -2278,25 +2514,144 @@
         }
       });
 
+      const clockOverridePanel = document.getElementById('clockOverridePanel');
+      const clockOverrideForm = document.getElementById('clockOverrideForm');
+      const overrideSignMinus = document.getElementById('overrideSignMinus');
+      const overrideSignPlus = document.getElementById('overrideSignPlus');
+      const overrideMinInput = document.getElementById('overrideMinInput');
+      const overrideSecInput = document.getElementById('overrideSecInput');
+      const overrideCloseBtn = document.getElementById('overrideCloseBtn');
+      const nudgeBtns = Array.from(document.querySelectorAll('[data-nudge-sec]'));
+      const jumpMilestoneBtns = Array.from(document.querySelectorAll('[data-jump-t]'));
+
+      let overrideSign = '-';
+
+      function setOverrideSign(sign) {
+        overrideSign = sign === '+' ? '+' : '-';
+        overrideSignMinus.setAttribute('aria-pressed', String(overrideSign === '-'));
+        overrideSignPlus.setAttribute('aria-pressed', String(overrideSign === '+'));
+      }
+
+      function populateOverrideInputs(tSec) {
+        const rounded = Math.round(tSec);
+        setOverrideSign(rounded <= 0 ? '-' : '+');
+        const abs = Math.abs(rounded);
+        overrideMinInput.value = String(Math.floor(abs / 60));
+        overrideSecInput.value = String(abs % 60).padStart(2, '0');
+      }
+
+      function setOverridePanelOpen(open) {
+        const isOpen = Boolean(open);
+        clockOverridePanel.classList.toggle('is-open', isOpen);
+        tClockBox.classList.toggle('is-editing', isOpen);
+        tClockBox.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          populateOverrideInputs(getCurrentTSeconds());
+          overrideMinInput.focus();
+          overrideMinInput.select();
+        }
+      }
+
+      function setClockLive(newTSeconds, toastPrefix) {
+        const clamped = Math.max(-10800, Math.min(7200, Math.round(newTSeconds)));
+        const prevRunning = timerState.running;
+        const prevT0EpochMs = timerState.t0EpochMs;
+        const prevPausedTSeconds = timerState.pausedTSeconds;
+
+        timerState.pausedTSeconds = clamped;
+        if (timerState.running) {
+          timerState.t0EpochMs = Date.now() - clamped * 1000;
+        }
+        lastTickTSeconds = clamped;
+        milestoneAlert.classList.remove('is-visible');
+        saveTimerState();
+        renderTimer(false);
+
+        if (clockOverridePanel.classList.contains('is-open')) {
+          populateOverrideInputs(clamped);
+        }
+
+        showToast((toastPrefix || 'Clock set to ') + formatTClock(clamped), () => {
+          timerState.running = prevRunning;
+          timerState.t0EpochMs = prevT0EpochMs;
+          timerState.pausedTSeconds = prevPausedTSeconds;
+          lastTickTSeconds = getCurrentTSeconds();
+          if (timerState.running) {
+            startTimerLoop();
+          } else {
+            clearInterval(tickInterval);
+          }
+          saveTimerState();
+          renderTimer(false);
+          if (clockOverridePanel.classList.contains('is-open')) {
+            populateOverrideInputs(getCurrentTSeconds());
+          }
+        });
+      }
+
+      tClockBox.addEventListener('click', () => {
+        setOverridePanelOpen(!clockOverridePanel.classList.contains('is-open'));
+      });
+
+      overrideCloseBtn.addEventListener('click', () => setOverridePanelOpen(false));
+      overrideSignMinus.addEventListener('click', () => setOverrideSign('-'));
+      overrideSignPlus.addEventListener('click', () => setOverrideSign('+'));
+
+      clockOverrideForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        let mins = parseInt(overrideMinInput.value, 10);
+        let secs = parseInt(overrideSecInput.value, 10);
+        if (Number.isNaN(mins)) mins = 0;
+        if (Number.isNaN(secs)) secs = 0;
+        mins = Math.max(0, Math.min(180, mins));
+        secs = Math.max(0, Math.min(59, secs));
+        const total = mins * 60 + secs;
+        const newT = overrideSign === '+' ? total : -total;
+        setClockLive(newT, 'Clock set to ');
+        setOverridePanelOpen(false);
+      });
+
+      nudgeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = parseInt(btn.getAttribute('data-nudge-sec'), 10);
+          if (!Number.isFinite(delta)) return;
+          setClockLive(getCurrentTSeconds() + delta, 'Clock nudged to ');
+        });
+      });
+
+      jumpMilestoneBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetT = parseInt(btn.getAttribute('data-jump-t'), 10);
+          if (!Number.isFinite(targetT)) return;
+          setClockLive(targetT, 'Jumped to ');
+          setOverridePanelOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && clockOverridePanel.classList.contains('is-open')) {
+          setOverridePanelOpen(false);
+          tClockBox.focus();
+        }
+      });
+
       function applyRestMinutesFromInput() {
         let mins = parseInt(restMinutesInput.value, 10);
         if (Number.isNaN(mins)) mins = 90;
         mins = Math.max(0, Math.min(120, mins));
         restMinutesInput.value = String(mins);
-
-        const newTSeconds = -mins * 60;
         timerState.inputMinutes = mins;
-        timerState.pausedTSeconds = newTSeconds;
-        if (timerState.running) {
-          timerState.t0EpochMs = Date.now() - newTSeconds * 1000;
-        }
-        lastTickTSeconds = newTSeconds;
-        milestoneAlert.classList.remove('is-visible');
-        saveTimerState();
-        renderTimer(false);
+        setClockLive(-mins * 60, 'Clock set to ');
       }
 
       restMinutesInput.addEventListener('change', applyRestMinutesFromInput);
+      restMinutesInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          applyRestMinutesFromInput();
+          restMinutesInput.blur();
+        }
+      });
 
       timerResetBtn.addEventListener('click', () => {
         let mins = parseInt(restMinutesInput.value, 10);
@@ -2311,6 +2666,7 @@
         lastTickTSeconds = timerState.pausedTSeconds;
         clearInterval(tickInterval);
         milestoneAlert.classList.remove('is-visible');
+        setOverridePanelOpen(false);
         saveTimerState();
         renderTimer(false);
         showToast('Timer reset to T-' + mins + ':00');
